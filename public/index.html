@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NH48 Image Depositor</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: #0a0a0a;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      h1 {
+        margin-bottom: 16px;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: #12121a;
+        padding: 16px;
+        border-radius: 12px;
+        border: 1px solid #ffffff33;
+        max-width: 400px;
+        width: 100%;
+      }
+      label {
+        font-weight: 600;
+        color: #a5b4c3;
+        margin-bottom: 4px;
+      }
+      select, input[type="file"] {
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #ffffff33;
+        background: #171a22;
+        color: #ffffff;
+      }
+      button {
+        background: #22c55e;
+        color: #0a0a0a;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .status {
+        margin-top: 12px;
+        color: #22c55e;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Submit a Photo</h1>
+    <form id="uploadForm">
+      <div>
+        <label for="folderSelect">Select Folder (Peak)</label>
+        <select id="folderSelect" name="slug" required>
+          <option value="" disabled selected>Loading folders…</option>
+        </select>
+      </div>
+      <div>
+        <label for="fileInput">Choose Photo</label>
+        <input id="fileInput" type="file" name="file" accept="image/*" required>
+      </div>
+      <button type="submit" id="submitBtn" disabled>Upload</button>
+      <div class="status" id="status" hidden></div>
+    </form>
+    <script src="script.js"></script>
+  </body>
+</html>
